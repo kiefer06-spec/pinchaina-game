@@ -1,0 +1,834 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>El Juicio del Pinchaina: Noche de Perdición · Noche de Perdición</title>
+  <meta name="description" content="Una despedida de soltero convertida en juicio oscuro, absurdo y peligrosamente alcohólico.">
+  <meta name="theme-color" content="#140f17">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="⚔️ El Juicio del Pinchaina">
+  <meta property="og:description" content="Raúl está a punto de casarse, pero antes debe sobrevivir a un tribunal oscuro, ridículo y bastante borracho.">
+  <meta property="og:image" content="preview.png">
+  <meta property="og:url" content=".">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="⚔️ El Juicio del Pinchaina">
+  <meta name="twitter:description" content="Despedida de soltero, tono oscuro y humor miserable.">
+  <meta name="twitter:image" content="preview.png">
+  <style>
+    :root{
+      --bg:#0b0d11;
+      --bg2:#13161d;
+      --card:#181c24;
+      --card2:#1f2530;
+      --ink:#eef1f6;
+      --muted:#b9c0cc;
+      --line:#2c3544;
+      --accent:#9a6cff;
+      --accent2:#48c4ff;
+      --danger:#ff6b7a;
+      --warn:#ffb45c;
+      --ok:#77e0a4;
+      --shadow:0 18px 60px rgba(0,0,0,.38);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(circle at top, #1a1326 0%, var(--bg) 38%, #06070a 100%);color:var(--ink);font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;min-height:100%}
+    body{padding:16px 14px 40px;line-height:1.45}
+    .app{max-width:860px;margin:0 auto}
+    .hero,.panel{backdrop-filter: blur(8px)}
+    .hero{position:relative;padding:26px 20px 22px;border:1px solid rgba(255,255,255,.08);border-radius:28px;background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));box-shadow:var(--shadow);overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:-1px;background:linear-gradient(130deg, rgba(154,108,255,.34), rgba(72,196,255,.14), rgba(255,255,255,0));z-index:0;pointer-events:none}
+    .hero>*{position:relative;z-index:1}
+    .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#d3c2ff;opacity:.9}
+    h1{margin:10px 0 8px;font-size:clamp(28px, 7vw, 52px);line-height:1.02}
+    .sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+    .story{font-size:15px;color:#dfe5f0;background:rgba(8,10,14,.32);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px}
+    .story p{margin:0 0 10px}.story p:last-child{margin-bottom:0}
+    .grid{display:grid;gap:14px;margin-top:16px}
+    .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .mini{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:18px;padding:14px 12px;text-align:center;box-shadow:var(--shadow)}
+    .mini .n{font-size:27px;font-weight:800}.mini .l{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .panel{margin-top:16px;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow)}
+    .panel h2{margin:0 0 8px;font-size:22px}
+    .phase{font-size:12px;text-transform:uppercase;letter-spacing:.2em;color:#c3b6ff;margin-bottom:8px}
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{appearance:none;-webkit-appearance:none;border:none;cursor:pointer;border-radius:16px;padding:14px 16px;font-weight:700;font-size:15px;color:white;background:#2e3543;min-height:50px;box-shadow:var(--shadow);transition:transform .15s ease, opacity .15s ease, background .15s ease;flex:1 1 180px}
+    .btn:active{transform:scale(.985)}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#6b46ff)}
+    .btn.secondary{background:linear-gradient(135deg,#253149,#334159)}
+    .btn.ok{background:linear-gradient(135deg,#1f6c4d,#2f996d)}
+    .btn.danger{background:linear-gradient(135deg,#8c2e4f,#d44b6d)}
+    .btn.warn{background:linear-gradient(135deg,#8c5a22,#cc8640)}
+    .btn.ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#dfe7f5}
+    .btn.slim{padding:10px 12px;min-height:42px;font-size:14px}
+    .question-box,.challenge-box,.result-box,.inline-box{background:rgba(6,8,12,.34);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;margin-top:12px}
+    .category{display:inline-flex;gap:8px;align-items:center;background:rgba(154,108,255,.12);color:#d9ccff;border:1px solid rgba(154,108,255,.3);padding:8px 12px;border-radius:999px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+    .qtext{font-size:clamp(20px, 4.7vw, 28px);font-weight:800;line-height:1.18}
+    .answer{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(72,196,255,.1);border:1px solid rgba(72,196,255,.28);color:#d8f3ff}
+    .answer.show{display:block}
+    .subtle{font-size:13px;color:var(--muted)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#dfe7f2}
+    .players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+    .player-btn{flex:none;width:100%}.player-btn.sel{outline:2px solid #bca2ff;background:linear-gradient(135deg,#6240d6,#50329c)}
+    .list{display:grid;gap:10px;margin-top:12px}.item{padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.item strong{display:block;margin-bottom:3px}
+    .result-box h3{margin:0 0 10px;font-size:24px}.penalty{font-size:18px;font-weight:800;color:#ffd39b}
+    .log{display:grid;gap:8px;max-height:300px;overflow:auto}.log-entry{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:14px}
+    .hidden{display:none !important}
+    .footer-note{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    .divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);margin:14px 0}
+    @media (max-width:640px){body{padding:12px 12px 28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.players{grid-template-columns:1fr}.btn{flex-basis:100%}h1{max-width:12ch}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <section class="hero" id="introScreen">
+    <div class="eyebrow">Versión VIII · móvil · WhatsApp · GitHub Pages</div>
+    <h1>El Juicio del Pinchaina</h1>
+    <p class="sub">Una despedida de soltero disfrazada de condena medieval: campanas rotas, amigos miserables y decisiones peores que un chupito caliente.</p>
+    <div class="story">
+      <p>Las campanas doblan como si supieran algo que nadie quiere admitir: <strong>Raúl, alias El Pinchaina</strong>, ha cometido el crimen definitivo de todo soltero irresponsable: <strong>irse a casar</strong>.</p>
+      <p>Lo que debía ser una noche de jolgorio barato ha degenerado en un <strong>tribunal oscuro y lamentable</strong>. Sus supuestos amigos han dejado de ser hombres para convertirse en jueces, verdugos y opinadores de barra con ansias de drama.</p>
+      <p>El castigo no llega por pecados de carne, sino por algo mucho más humillante: <strong>no conocer lo suficiente a su futura esposa</strong>. Si responde bien, sobrevive. Si falla, el tribunal invoca pruebas, penalizaciones y cómplices arrastrados a la miseria.</p>
+      <p><strong>Giro de la noche:</strong> las preguntas personales ya no caen sobre Raúl. Se reservan para el cómplice cobarde que quiera librarse pagando poco. La ciudad recuerda. La ciudad se ríe. Y siempre pide una ronda más.</p>
+    </div>
+    <div class="grid stats">
+      <div class="mini"><div class="n" id="stRounds">0</div><div class="l">Rondas</div></div>
+      <div class="mini"><div class="n" id="stSaved">0</div><div class="l">Salvadas</div></div>
+      <div class="mini"><div class="n" id="stPen">0</div><div class="l">Penalizaciones</div></div>
+      <div class="mini"><div class="n" id="stMarks">0</div><div class="l">Marcas</div></div>
+      <div class="mini"><div class="n" id="stStreak">0</div><div class="l">Racha</div></div>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="startBtn">Entrar en el juicio</button>
+      <button class="btn secondary" id="shareBtn">Compartir</button>
+      <button class="btn ghost" id="whatsBtn">WhatsApp</button>
+      <button class="btn ghost" id="resetAllBtn">Borrar progreso</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="gamePanel">
+    <div class="phase" id="phaseLabel">Fase</div>
+    <h2 id="panelTitle">Título</h2>
+    <p class="muted" id="panelHint"></p>
+    <div class="row" style="margin-top:10px;margin-bottom:4px">
+      <button class="btn ghost slim" id="shareBtn2">Compartir</button>
+      <button class="btn ghost slim" id="whatsBtn2">WhatsApp</button>
+      <button class="btn ghost slim" id="resetGameBtn">Reiniciar todo el juego</button>
+    </div>
+
+    <div id="questionPhase" class="hidden">
+      <div class="question-box">
+        <div class="category" id="qCategory">Pregunta general</div>
+        <div class="qtext" id="qText">—</div>
+        <div class="chips" id="qMeta"></div>
+        <div class="answer" id="qAnswer">—</div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn ghost slim" id="toggleAnswerBtn">Mostrar respuesta GM</button>
+          <button class="btn secondary slim" id="nextQuestionBtn">Cambiar pregunta</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn ok" id="answerOkBtn">Raúl acierta</button>
+        <button class="btn danger" id="answerFailBtn">Raúl falla</button>
+      </div>
+    </div>
+
+    <div id="companionPhase" class="hidden">
+      <div class="inline-box">
+        <strong>Raúl ha fallado.</strong>
+        <div class="subtle">Elige al cómplice que puede cargar con la vergüenza… o deja que el círculo decida.</div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn secondary" id="randomCompBtn">Elegir cómplice al azar</button>
+      </div>
+      <div class="players" id="playersGrid"></div>
+      <div class="inline-box hidden" id="selectedCompBox">
+        <strong>Cómplice elegido:</strong>
+        <span id="selectedCompName"></span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="toChallengeBtn" disabled>Invocar prueba</button>
+      </div>
+    </div>
+
+    <div id="challengePhase" class="hidden">
+      <div class="challenge-box">
+        <div class="category" id="challengeTier">Prueba</div>
+        <div class="qtext" id="challengeText">—</div>
+        <div class="chips">
+          <div class="chip" id="challengePenalty">Penalización base</div>
+          <div class="chip" id="challengeCount">Prueba 0</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="inline-box">
+        <strong>Decisión de Raúl</strong>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ok" id="raulYesBtn">Raúl acepta</button>
+          <button class="btn danger" id="raulNoBtn">Raúl se niega</button>
+        </div>
+      </div>
+      <div class="inline-box" style="margin-top:12px">
+        <strong>Decisión del cómplice</strong>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ok" id="compYesBtn">Cómplice acepta</button>
+          <button class="btn danger" id="compNoBtn">Cómplice se niega</button>
+        </div>
+      </div>
+      <div class="inline-box hidden" id="decisionStatusBox" style="margin-top:12px"></div>
+    </div>
+
+    <div id="branchPhase" class="hidden">
+      <div class="result-box" id="branchContent"></div>
+      <div id="raulChoiceBox" class="hidden">
+        <div class="inline-box">
+          <strong>Elección de Raúl</strong>
+          <div class="subtle">Puede afrontar la prueba o pagar la penalización del tier.</div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn ok" id="raulDoChallengeBtn">Raúl hace la prueba</button>
+            <button class="btn warn" id="raulTakePenaltyBtn">Raúl paga penalización</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="compChoiceBox" class="hidden" style="margin-top:12px">
+        <div class="inline-box">
+          <strong>Elección del cómplice</strong>
+          <div class="subtle">Puede pagar la penalización o responder una pregunta personal de Raúl.</div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn warn" id="compTakePenaltyBtn">Pagar penalización</button>
+            <button class="btn primary" id="compTakeQuestionBtn">Responder pregunta personal</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="personalQuestionBox" class="hidden" style="margin-top:12px">
+        <div class="question-box">
+          <div class="category">Pregunta personal de Raúl</div>
+          <div class="qtext" id="personalQText">—</div>
+          <div class="answer" id="personalQAnswer">—</div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn ghost slim" id="togglePersonalAnswerBtn">Mostrar respuesta GM</button>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn ok" id="personalOkBtn">Cómplice acierta</button>
+          <button class="btn danger" id="personalFailBtn">Cómplice falla</button>
+        </div>
+      </div>
+
+      <div id="targetDrinkBox" class="hidden" style="margin-top:12px">
+        <div class="inline-box">
+          <strong>Elige quién bebe</strong>
+          <div class="subtle">Si el cómplice acierta, manda beber a otra persona.</div>
+        </div>
+        <div class="players" id="targetPlayersGrid"></div>
+      </div>
+    </div>
+
+    <div id="resultPhase" class="hidden">
+      <div class="result-box" id="resultContent"></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn primary" id="nextRoundBtn">Siguiente ronda</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="logPanel">
+    <div class="phase">Crónica</div>
+    <h2>Registro de la noche</h2>
+    <div class="log" id="logList"></div>
+  </section>
+
+  <div class="footer-note">Sistema progresivo: si Raúl encadena aciertos, sube la dificultad. Incluye metadatos Open Graph para que al compartir el enlace por WhatsApp aparezca vista previa con imagen.</div>
+</div>
+
+<script>
+const PLAYERS = ["Edu","Álvaro","Danta","Koko","Iñigo","Dro"];
+
+const QUESTIONS_GENERAL = [
+  {id:'geo1',tier:4,category:'Geografía', difficulty:'Media', q:'¿Cuál es la capital de Canadá?', a:'Ottawa'},
+  {id:'geo2',tier:4,category:'Geografía', difficulty:'Media', q:'¿Qué cordillera separa España de Francia?', a:'Los Pirineos'},
+  {id:'geo3',tier:4,category:'Geografía', difficulty:'Media', q:'¿En qué país está Estambul?', a:'Turquía'},
+  {id:'geo4',tier:4,category:'Geografía', difficulty:'Media', q:'¿Cuál es el río más largo de Europa?', a:'Volga'},
+  {id:'geo5',tier:4,category:'Geografía', difficulty:'Media', q:'¿En qué continente está Egipto?', a:'África'},
+  {id:'geo6',tier:4,category:'Geografía', difficulty:'Media', q:'¿Qué país tiene actualmente más población?', a:'India'},
+  {id:'geo7',tier:4,category:'Geografía', difficulty:'Media', q:'¿Cuál es la capital de Australia?', a:'Canberra'},
+  {id:'geo8',tier:4,category:'Geografía', difficulty:'Media', q:'¿Qué mar baña la costa este de Italia?', a:'El mar Adriático'},
+  {id:'geo9',tier:3,category:'Geografía', difficulty:'Media-alta', q:'¿Qué estrecho separa Europa de África entre España y Marruecos?', a:'El estrecho de Gibraltar'},
+  {id:'geo10',tier:3,category:'Geografía', difficulty:'Media-alta', q:'¿Cuál es la capital de Kazajistán?', a:'Astaná'},
+  {id:'geo11',tier:3,category:'Geografía', difficulty:'Media-alta', q:'¿Qué río atraviesa Budapest?', a:'El Danubio'},
+  {id:'geo12',tier:3,category:'Geografía', difficulty:'Media-alta', q:'¿En qué país se encuentra la región de Transilvania?', a:'Rumanía'},
+
+  {id:'hist1',tier:4,category:'Historia de España', difficulty:'Media', q:'¿En qué año terminó la Guerra Civil Española?', a:'1939'},
+  {id:'hist2',tier:4,category:'Historia de España', difficulty:'Media', q:'¿Qué rey gobernó junto a Isabel I en la unión dinástica de Castilla y Aragón?', a:'Fernando II de Aragón'},
+  {id:'hist3',tier:4,category:'Historia de España', difficulty:'Media', q:'¿Qué dinastía gobernó España antes de los Borbones?', a:'Los Austrias o Habsburgo'},
+  {id:'hist4',tier:4,category:'Historia de España', difficulty:'Media', q:'¿Qué guerra comenzó en España con el levantamiento del 2 de mayo de 1808?', a:'La Guerra de Independencia'},
+  {id:'hist5',tier:4,category:'Historia de España', difficulty:'Media', q:'¿Qué tratado puso fin a la Guerra de Sucesión Española?', a:'El Tratado de Utrecht'},
+  {id:'hist6',tier:4,category:'Historia de España', difficulty:'Media', q:'¿Quién fue el primer rey Borbón en España?', a:'Felipe V'},
+  {id:'hist7',tier:3,category:'Historia de España', difficulty:'Media-alta', q:'¿Qué militar lideró el pronunciamiento de 1820?', a:'Rafael del Riego'},
+  {id:'hist8',tier:3,category:'Historia de España', difficulty:'Media-alta', q:'¿Qué rey de España decretó la expulsión de los jesuitas?', a:'Carlos III de España'},
+  {id:'hist9',tier:3,category:'Historia de España', difficulty:'Media-alta', q:'¿Qué personaje fue el primer conde de Castilla reconocido de forma autónoma frente al Reino de León?', a:'Fernán González'},
+  {id:'hist10',tier:2,category:'Historia de España', difficulty:'Alta', q:'¿En qué fecha exacta se proclamó la Segunda República Española?', a:'14 de abril de 1931'},
+  {id:'hist11',tier:2,category:'Historia de España', difficulty:'Alta', q:'¿En qué fecha exacta se produjo el desastre de Annual?', a:'22 de julio de 1921'},
+  {id:'hist12',tier:2,category:'Historia de España', difficulty:'Alta', q:'¿Qué monarca firmó la Pragmática Sanción de 1830?', a:'Fernando VII de España'},
+  {id:'hist13',tier:2,category:'Historia de España', difficulty:'Alta', q:'¿Qué jurista y político fue uno de los principales redactores de la Constitución española de 1978?', a:'Gabriel Cisneros'},
+  {id:'hist14',tier:1,category:'Historia de España', difficulty:'Muy alta', q:'¿En qué fecha exacta se firmaron los Decretos de Nueva Planta?', a:'29 de junio de 1707'},
+  {id:'hist15',tier:1,category:'Historia de España', difficulty:'Muy alta', q:'¿En qué fecha exacta se promulgaron las Leyes de Toro?', a:'26 de noviembre de 1505'},
+  {id:'hist16',tier:1,category:'Historia de España', difficulty:'Muy alta', q:'¿En qué fecha exacta se firmó el Tercer Pacto de Familia entre Borbones de España y Francia?', a:'15 de agosto de 1761'},
+
+  {id:'euro1',tier:4,category:'Historia de Europa', difficulty:'Media', q:'¿Qué muro cayó en 1989 simbolizando el final de una época en Europa?', a:'El Muro de Berlín'},
+  {id:'euro2',tier:4,category:'Historia de Europa', difficulty:'Media', q:'¿Qué imperio tenía su capital en Constantinopla antes de la conquista otomana?', a:'El Imperio Bizantino'},
+  {id:'euro3',tier:3,category:'Historia de Europa', difficulty:'Media-alta', q:'¿Qué documento firmó Juan Sin Tierra en 1215 limitando el poder real en Inglaterra?', a:'La Carta Magna'},
+  {id:'euro4',tier:3,category:'Historia de Europa', difficulty:'Media-alta', q:'¿Qué tratado puso fin oficialmente a la Primera Guerra Mundial?', a:'El Tratado de Versalles'},
+
+  {id:'vg1',tier:4,category:'Videojuegos', difficulty:'Media', q:'¿Cómo se llama la ciudad principal de Bloodborne?', a:'Yharnam'},
+  {id:'vg2',tier:4,category:'Videojuegos', difficulty:'Media', q:'¿Cómo se llaman las tierras donde transcurre Elden Ring?', a:'Las Tierras Intermedias'},
+  {id:'vg3',tier:4,category:'Videojuegos', difficulty:'Media', q:'¿Qué recurso se usa para subir de nivel en Dark Souls?', a:'Almas'},
+  {id:'vg4',tier:4,category:'Videojuegos', difficulty:'Media', q:'¿Cómo se llama el proyecto que crea a Solid Snake?', a:'Les Enfants Terribles'},
+  {id:'vg5',tier:4,category:'Videojuegos', difficulty:'Media', q:'¿Cómo se llama el mensajero protagonista de Death Stranding?', a:'Sam Porter Bridges'},
+  {id:'vg6',tier:3,category:'Videojuegos', difficulty:'Media-alta', q:'¿Qué organización militar funda Big Boss y se asocia a su ideal de nación armada?', a:'Outer Heaven'},
+  {id:'vg7',tier:3,category:'Videojuegos', difficulty:'Media-alta', q:'¿Qué identidad adopta Big Boss en Metal Gear Solid V como doble de leyenda?', a:'Venom Snake'},
+  {id:'vg8',tier:3,category:'Videojuegos', difficulty:'Media-alta', q:'¿Qué plaga o corrupción devora Yharnam en Bloodborne?', a:'La plaga de la sangre'},
+  {id:'vg9',tier:3,category:'Videojuegos', difficulty:'Media-alta', q:'¿Qué clase de figura es Artorias en Dark Souls?', a:'El Caballero del Abismo'},
+  {id:'vg10',tier:2,category:'Videojuegos', difficulty:'Alta', q:'¿Quién es en realidad Big Boss en relación con Solid Snake?', a:'Su padre genético, origen del proyecto de clones'},
+  {id:'vg11',tier:2,category:'Videojuegos', difficulty:'Alta', q:'¿Qué Gran Runa permite respetar atributos en Elden Ring?', a:'La Gran Runa de los No Nacidos'},
+  {id:'vg12',tier:2,category:'Videojuegos', difficulty:'Alta', q:'¿Qué entidad cósmica está detrás de la cacería y del conocimiento prohibido en Bloodborne?', a:'Los Grandes o Great Ones'},
+
+  {id:'cine1',tier:4,category:'Cine de superhéroes', difficulty:'Media', q:'¿Qué actor interpreta a Iron Man en el UCM?', a:'Robert Downey Jr.'},
+  {id:'cine2',tier:4,category:'Cine de superhéroes', difficulty:'Media', q:'¿Cómo se llama el martillo de Thor?', a:'Mjolnir'},
+  {id:'cine3',tier:4,category:'Cine de superhéroes', difficulty:'Media', q:'¿Qué villano ejecuta el chasquido en Infinity War?', a:'Thanos'},
+  {id:'cine4',tier:4,category:'Cine de superhéroes', difficulty:'Media', q:'¿Cuál es el nombre real de Black Panther?', a:'T'Challa'},
+  {id:'cine5',tier:4,category:'Cine de superhéroes', difficulty:'Media', q:'¿Qué película inicia el Universo Cinematográfico de Marvel?', a:'Iron Man (2008)'},
+  {id:'cine6',tier:4,category:'Cine de superhéroes', difficulty:'Media', q:'¿Qué héroe es conocido como el Caballero Oscuro?', a:'Batman'},
+  {id:'cine7',tier:3,category:'Cine de superhéroes', difficulty:'Media-alta', q:'¿Qué criatura mata a Superman en Batman v Superman?', a:'Doomsday'},
+  {id:'cine8',tier:3,category:'Cine de superhéroes', difficulty:'Media-alta', q:'¿Qué gema del infinito porta Vision en la frente?', a:'La gema de la mente'},
+  {id:'cine9',tier:3,category:'Cine de superhéroes', difficulty:'Media-alta', q:'¿Cómo se llama el planeta natal de Superman?', a:'Krypton'}
+];
+
+const QUESTIONS_PERSONAL = [
+  {id:'p1',q:'¿Cuál es la comida favorita de Raúl?', a:'Solomillo en su punto con salsa roquefort'},
+  {id:'p2',q:'¿Cuál es el deporte favorito de Raúl?', a:'Frontenis'},
+  {id:'p3',q:'¿Qué comida jamás probaría?', a:'Surströmming y pescados en general'},
+  {id:'p4',q:'¿Cómo se define en una palabra?', a:'Vacilón'},
+  {id:'p5',q:'¿Cuál es su género cinematográfico preferido?', a:'Fantasía'},
+  {id:'p6',q:'¿Qué tipo de cine odia y jamás vería?', a:'Musicales'},
+  {id:'p7',q:'¿Cuál es su color favorito?', a:'Azul'},
+  {id:'p8',q:'¿Cuál es su película favorita?', a:'La trilogía de El Señor de los Anillos'},
+  {id:'p9',q:'¿Cuál era su Pokémon favorito?', a:'Jolteon'},
+  {id:'p10',q:'¿Qué videojuego le marcó especialmente?', a:'Bloodborne'},
+  {id:'p11',q:'¿Qué bebida alcohólica prefiere?', a:'Ron Kraken'},
+  {id:'p12',q:'¿Qué asignatura favorita tenía en el colegio?', a:'Historia'},
+  {id:'p13',q:'¿Qué asignatura detestaba más?', a:'Matemáticas'},
+  {id:'p14',q:'¿Qué profesor admiraba más?', a:'Javier, el de música'},
+  {id:'p15',q:'¿Qué profesor odiaba más?', a:'El Tomate'},
+  {id:'p16',q:'¿Qué parte de su cuerpo le gusta más?', a:'Los brazos'},
+  {id:'p17',q:'¿Qué parte de su cuerpo cambiaría?', a:'Las piernas'},
+  {id:'p18',q:'Si tuviera que vivir en una isla desierta con una sola persona, ¿a quién elegiría?', a:'Bear Grylls'},
+  {id:'p19',q:'¿Qué tres objetos materiales se llevaría a una isla desierta?', a:'Machete, cacerola metálica y pedernal'},
+  {id:'p20',q:'¿Qué tres cosas odia especialmente?', a:'La gente tacaña, el olor a pescado y quienes gritan y dan la nota en público'},
+  {id:'p21',q:'¿Qué personaje público apuñalaría?', a:'Christian Gálvez'},
+  {id:'p22',q:'¿Cuál es el mote del que más orgulloso se siente?', a:'Atahualpa'},
+  {id:'p23',q:'¿Qué persona de su curso detestaba más?', a:'Adrián Ager'},
+  {id:'p24',q:'¿Qué persona de su curso o clase le gustaba más?', a:'Sara Cosano'},
+  {id:'p25',q:'¿Qué videojuego y ambientación lo representan especialmente bien?', a:'Bloodborne / estética oscura'}
+];
+
+const CHALLENGES = [
+  {icon:'🍞',text:'Comer 1 rebanada de pan Bimbo ante los presentes.',tier:4},
+  {icon:'🎨',text:'Dibujo a ciegas: uno dibuja sin mirar y el otro adivina.',tier:4},
+  {icon:'🏋️',text:'Plancha estática el mayor tiempo posible.',tier:4},
+  {icon:'🚶',text:'Caminar marcha atrás al baño y volver sin darse la vuelta.',tier:4},
+  {icon:'🍝',text:'Partir espaguetis con la cara de enfadado más convincente.',tier:4},
+  {icon:'🍺',text:'Beber la cerveza al revés sin ayuda.',tier:4},
+  {icon:'☕',text:'Beber un café con sal sin hacer ningún gesto.',tier:4},
+  {icon:'🇮🇹',text:'Traducción simultánea italiano-español del vídeo del supermercado.',tier:3},
+  {icon:'🎈',text:'Inflar un preservativo con la nariz hasta reventarlo.',tier:3},
+  {icon:'📱',text:'Mantener un tono de llamada humillante durante el resto de la noche.',tier:3},
+  {icon:'🍆',text:'Responder la siguiente intervención en una postura ridícula impuesta por el grupo.',tier:3},
+  {icon:'🚬',text:'Fumar dos pitillos a la vez durante un minuto completo.',tier:3},
+  {icon:'🌶️',text:'Comer el picante más brutal disponible sin beber nada.',tier:3},
+  {icon:'⛏️',text:'Buscando en la mina durante un minuto sin parar.',tier:3},
+  {icon:'🍝',text:'El atragantamiento enculador ante el público boloñés.',tier:3},
+  {icon:'🛡️',text:'Conseguir que alguien bese el escudo de la Fiore.',tier:2},
+  {icon:'🍕',text:'Pedir una hawaiana en una pizzería italiana con total convicción.',tier:2},
+  {icon:'📝',text:'Papelitos YOU/ME: el jurado elige las opciones.',tier:2},
+  {icon:'💨',text:'Pedo inhumano con la máquina de Amazon en público.',tier:2},
+  {icon:'💨',text:'Megaeructo en el local más concurrido disponible.',tier:2},
+  {icon:'📞',text:'Llamar a un contacto aleatorio del móvil y hablar dos minutos.',tier:2},
+  {icon:'🐾',text:'Pareja de animales: mismo animal, sonido y movimiento durante dos minutos.',tier:2},
+  {icon:'🎵',text:'Cantar el opening de Digimon en italiano a pleno pulmón.',tier:2},
+  {icon:'👨‍🦲',text:'Besar la calva de un desconocido y hacer el sonido de Hans Topo.',tier:2},
+  {icon:'🩸',text:'Conseguir un tampón de una desconocida en menos de 10 minutos.',tier:1},
+  {icon:'💼',text:'Vender un objeto recogido de la calle por cualquier precio en 15 minutos.',tier:1},
+  {icon:'🥜',text:'Llevar testículos falsos colgando toda la ronda.',tier:1},
+  {icon:'👋',text:'Conseguir 10 cachetadas en el culo de desconocidos en 10 minutos.',tier:1},
+  {icon:'💋',text:'Conseguir 5 besos de desconocidos en 10 minutos.',tier:1},
+  {icon:'🤪',text:'Actuar de manera completamente ridícula durante 5 minutos.',tier:1},
+  {icon:'🫙',text:'Probar surströmming y sobrevivir sin escupirlo.',tier:1},
+  {icon:'🦗',text:'Comer grillos, vivos o cocinados. Los que lleguen.',tier:1},
+  {icon:'👃',text:'Oler tu propio aroma y luego el del cómplice. En orden.',tier:1}
+];
+
+const TIER_INFO = {
+  4: {label:'Tier IV · Deshonra menor', penalty:'1 sorbo'},
+  3: {label:'Tier III · Deshonra moderada', penalty:'2 sorbos'},
+  2: {label:'Tier II · Gran deshonra', penalty:'medio vaso'},
+  1: {label:'Tier I · Ignominia suprema', penalty:'chupito'}
+};
+
+const PHASES = { QUESTION:'QUESTION', COMPANION:'COMPANION', CHALLENGE:'CHALLENGE', BRANCH:'BRANCH', RESULT:'RESULT' };
+
+const state = {
+  phase: PHASES.QUESTION,
+  round: 0,
+  saved: 0,
+  penalties: 0,
+  marks: 0,
+  streak: 0,
+  selectedCompanion: null,
+  currentQuestion: null,
+  currentPersonalQuestion: null,
+  currentChallenge: null,
+  decisions: { raul: null, comp: null },
+  usedGeneralIds: [],
+  usedPersonalIds: [],
+  usedChallenges: [],
+  logs: []
+};
+
+const $ = id => document.getElementById(id);
+
+function updateStats(){
+  $('stRounds').textContent = state.round;
+  $('stSaved').textContent = state.saved;
+  $('stPen').textContent = state.penalties;
+  $('stMarks').textContent = state.marks;
+  $('stStreak').textContent = state.streak;
+}
+
+function save(){ localStorage.setItem('pinchaina_v7_save', JSON.stringify(state)); }
+
+function load(){
+  try{
+    const raw = localStorage.getItem('pinchaina_v7_save');
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    Object.assign(state, data);
+  }catch(err){ console.error(err); }
+}
+
+function clearAll(){ localStorage.removeItem('pinchaina_v7_save'); location.reload(); }
+
+function addLog(text){ state.logs.unshift(text); renderLogs(); save(); }
+
+function renderLogs(){
+  $('logPanel').classList.toggle('hidden', state.logs.length === 0);
+  $('logList').innerHTML = state.logs.map((x,i)=>`<div class="log-entry"><strong>Acta ${state.logs.length-i}</strong>${x}</div>`).join('');
+}
+
+function showOnly(sectionId){ ['questionPhase','companionPhase','challengePhase','branchPhase','resultPhase'].forEach(id => $(id).classList.add('hidden')); $(sectionId).classList.remove('hidden'); }
+
+function setPhase(phase, title, hint){
+  state.phase = phase;
+  $('gamePanel').classList.remove('hidden');
+  $('phaseLabel').textContent = phase.replace('_',' · ');
+  $('panelTitle').textContent = title;
+  $('panelHint').textContent = hint;
+}
+
+function getPenaltyByTier(tier, multiplier=1){
+  if(multiplier === 2){
+    if(tier === 4) return '2 sorbos';
+    if(tier === 3) return '4 sorbos';
+    if(tier === 2) return '1 vaso';
+    return '2 chupitos';
+  }
+  return TIER_INFO[tier].penalty;
+}
+
+function getQuestionTierByStreak(){
+  if(state.streak >= 6) return 1;
+  if(state.streak >= 4) return 2;
+  if(state.streak >= 2) return 3;
+  return 4;
+}
+
+function getDifficultyLabel(tier){
+  if(tier === 4) return 'Media';
+  if(tier === 3) return 'Media-alta';
+  if(tier === 2) return 'Alta';
+  return 'Muy alta';
+}
+
+function pickGeneralQuestion(){
+  const targetTier = getQuestionTierByStreak();
+  const unused = QUESTIONS_GENERAL.filter(q => !state.usedGeneralIds.includes(q.id));
+  let pool = unused.filter(q => q.tier === targetTier);
+  if(pool.length === 0) pool = unused.filter(q => q.tier >= targetTier);
+  if(pool.length === 0) pool = unused.filter(q => q.tier <= targetTier);
+  if(pool.length === 0){
+    state.usedGeneralIds = [];
+    return pickGeneralQuestion();
+  }
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  state.usedGeneralIds.push(pick.id);
+  return pick;
+}
+
+function pickPersonalQuestion(){
+  let pool = QUESTIONS_PERSONAL.filter(q => !state.usedPersonalIds.includes(q.id));
+  if(pool.length === 0){ state.usedPersonalIds = []; pool = [...QUESTIONS_PERSONAL]; }
+  const pick = pool[Math.floor(Math.random()*pool.length)];
+  state.usedPersonalIds.push(pick.id);
+  return pick;
+}
+
+function pickChallenge(){
+  let available = CHALLENGES.map((_,i)=>i).filter(i => !state.usedChallenges.includes(i));
+  if(available.length === 0){ state.usedChallenges = []; available = CHALLENGES.map((_,i)=>i); }
+  const idx = available[Math.floor(Math.random()*available.length)];
+  state.usedChallenges.push(idx);
+  return {item: CHALLENGES[idx], index: idx};
+}
+
+function renderQuestion(){
+  state.currentQuestion = pickGeneralQuestion();
+  const tier = getQuestionTierByStreak();
+  $('qCategory').textContent = `${state.currentQuestion.category} · ${state.currentQuestion.difficulty}`;
+  $('qText').textContent = state.currentQuestion.q;
+  $('qAnswer').textContent = state.currentQuestion.a;
+  $('qAnswer').classList.remove('show');
+  $('toggleAnswerBtn').textContent = 'Mostrar respuesta GM';
+  $('qMeta').innerHTML = `
+    <div class="chip">Raúl solo responde generales</div>
+    <div class="chip">Racha actual: ${state.streak}</div>
+    <div class="chip">Tier objetivo: ${tier} · ${getDifficultyLabel(tier)}</div>
+    <div class="chip">Sin repetición</div>`;
+  save();
+}
+
+function renderPlayers(){
+  $('playersGrid').innerHTML = PLAYERS.map(name => `<button class="btn secondary player-btn ${state.selectedCompanion===name?'sel':''}" data-name="${name}">${name}</button>`).join('');
+  document.querySelectorAll('[data-name]').forEach(btn => btn.addEventListener('click', ()=>selectCompanion(btn.dataset.name)));
+}
+
+function selectCompanion(name){
+  state.selectedCompanion = name;
+  $('selectedCompBox').classList.remove('hidden');
+  $('selectedCompName').textContent = name;
+  $('toChallengeBtn').disabled = false;
+  renderPlayers();
+  save();
+}
+
+function pickRandomCompanion(){ selectCompanion(PLAYERS[Math.floor(Math.random()*PLAYERS.length)]); }
+
+function renderChallenge(){
+  const {item, index} = pickChallenge();
+  state.currentChallenge = item;
+  state.decisions = { raul: null, comp: null };
+  $('challengeTier').textContent = `${TIER_INFO[item.tier].label} · Penalización: ${TIER_INFO[item.tier].penalty}`;
+  $('challengeText').textContent = `${item.icon} ${item.text}`;
+  $('challengePenalty').textContent = `Penalización base: ${TIER_INFO[item.tier].penalty}`;
+  $('challengeCount').textContent = `Prueba ${index+1} / ${CHALLENGES.length}`;
+  $('decisionStatusBox').classList.add('hidden');
+  $('decisionStatusBox').textContent = '';
+  save();
+}
+
+function showDecisionStatus(){
+  const r = state.decisions.raul ? (state.decisions.raul === 'y' ? 'Raúl: sí' : 'Raúl: no') : 'Raúl: pendiente';
+  const c = state.decisions.comp ? (state.decisions.comp === 'y' ? `${state.selectedCompanion}: sí` : `${state.selectedCompanion}: no`) : `${state.selectedCompanion || 'Cómplice'}: pendiente`;
+  $('decisionStatusBox').classList.remove('hidden');
+  $('decisionStatusBox').innerHTML = `<strong>Estado del juramento</strong><div class="subtle" style="margin-top:6px">${r} · ${c}</div>`;
+}
+
+function startGame(){
+  $('introScreen').classList.add('hidden');
+  setPhase(PHASES.QUESTION, 'Acto I · Interrogatorio', 'Raúl solo responde preguntas generales. Si encadena aciertos, sube la dificultad.');
+  showOnly('questionPhase');
+  renderQuestion();
+  updateStats();
+  renderLogs();
+  save();
+}
+
+function onRaulCorrect(){
+  state.round += 1;
+  state.saved += 1;
+  state.streak += 1;
+  updateStats();
+  addLog(`Raúl acertó una pregunta de <strong>${state.currentQuestion.category}</strong>. La racha sube a <strong>${state.streak}</strong>.`);
+  showResult({
+    title:'La ciudad retrocede un paso',
+    body:'Raúl responde bien. El círculo no llega a cerrarse y la prueba se disuelve antes de tomar forma.',
+    extra:`<div class="item"><strong>Pregunta resuelta</strong>${state.currentQuestion.q}<br><span class="subtle">Respuesta: ${state.currentQuestion.a}</span></div><div class="item"><strong>Racha actual</strong>${state.streak} aciertos seguidos. La próxima pregunta subirá si corresponde.</div>`
+  });
+}
+
+function onRaulFail(){
+  state.streak = 0;
+  updateStats();
+  setPhase(PHASES.COMPANION, 'Acto II · Llamada al círculo', 'Raúl ha fallado. Debe elegir cómplice o entregarse al azar. La racha vuelve a cero.');
+  showOnly('companionPhase');
+  state.selectedCompanion = null;
+  $('selectedCompBox').classList.add('hidden');
+  $('toChallengeBtn').disabled = true;
+  renderPlayers();
+  save();
+}
+
+function goToChallenge(){
+  setPhase(PHASES.CHALLENGE, 'Acto III · La prueba despierta', `Raúl y ${state.selectedCompanion} deben decidir su postura ante la ignominia.`);
+  showOnly('challengePhase');
+  renderChallenge();
+}
+
+function setDecision(who, value){
+  state.decisions[who] = value;
+  showDecisionStatus();
+  save();
+  if(state.decisions.raul && state.decisions.comp) resolveDecisions();
+}
+
+function resolveDecisions(){
+  const r = state.decisions.raul;
+  const c = state.decisions.comp;
+  const tier = state.currentChallenge.tier;
+
+  if(r === 'y' && c === 'y'){
+    state.round += 1;
+    updateStats();
+    addLog(`Raúl y <strong>${state.selectedCompanion}</strong> aceptan la prueba: ${state.currentChallenge.text}`);
+    showResult({
+      title:'Ambos aceptan',
+      body:'La prueba debe ejecutarse. Nadie bebe, nadie escapa. Solo queda cumplir.',
+      extra:`<div class="item"><strong>Prueba invocada</strong>${state.currentChallenge.icon} ${state.currentChallenge.text}</div><div class="item"><strong>Castigo evitado</strong>Ambos han elegido valor antes que penalización.</div>`
+    });
+    return;
+  }
+
+  if(r === 'n' && c === 'n'){
+    state.round += 1;
+    state.penalties += 1;
+    state.marks += 2;
+    updateStats();
+    addLog(`Raúl y <strong>${state.selectedCompanion}</strong> se niegan. Raúl paga doble penalización.`);
+    showResult({
+      title:'Ambos niegan el círculo',
+      body:'Ambos se echan atrás. El juicio considera la cobardía de Raúl la falta principal y le impone doble penalización.',
+      extra:`<div class="item"><strong>Raúl paga</strong><span class="penalty">${getPenaltyByTier(tier,2)}</span></div><div class="item"><strong>${state.selectedCompanion}</strong> queda marcado, pero se libra de la bebida en esta rama.</div>`
+    });
+    return;
+  }
+
+  if(r === 'n' && c === 'y'){
+    state.round += 1;
+    state.penalties += 1;
+    state.marks += 2;
+    updateStats();
+    addLog(`Raúl se niega, <strong>${state.selectedCompanion}</strong> acepta. Raúl paga doble penalización y el cómplice se salva.`);
+    showResult({
+      title:'Raúl rehúsa y el cómplice queda absuelto',
+      body:'El cómplice se mantiene firme, pero Raúl rompe el pacto. El juicio descarga toda la culpa sobre Raúl y absuelve al cómplice.',
+      extra:`<div class="item"><strong>Raúl paga</strong><span class="penalty">${getPenaltyByTier(tier,2)}</span></div><div class="item"><strong>${state.selectedCompanion}</strong> se salva y no paga nada.</div>`
+    });
+    return;
+  }
+
+  if(r === 'y' && c === 'n'){
+    setPhase(PHASES.BRANCH, 'Acto IV · El quiebre del pacto', `Raúl acepta, pero ${state.selectedCompanion} se niega. Ambos deben resolver su destino.`);
+    showOnly('branchPhase');
+    $('branchContent').innerHTML = `
+      <h3>Raúl acepta. ${state.selectedCompanion} se niega.</h3>
+      <div class="item"><strong>Raúl</strong> debe elegir entre hacer la prueba o pagar <span class="penalty">${getPenaltyByTier(tier)}</span>.</div>
+      <div class="item"><strong>${state.selectedCompanion}</strong> puede pagar <span class="penalty">${getPenaltyByTier(tier)}</span> o responder una pregunta personal de Raúl.</div>
+      <div class="item"><strong>Si acierta la pregunta personal</strong> manda beber a otra persona. Si falla, paga penalización.</div>`;
+    $('raulChoiceBox').classList.remove('hidden');
+    $('compChoiceBox').classList.remove('hidden');
+    $('personalQuestionBox').classList.add('hidden');
+    $('targetDrinkBox').classList.add('hidden');
+    save();
+  }
+}
+
+function showResult({title, body, extra=''}){
+  setPhase(PHASES.RESULT, 'Acto final · Veredicto', 'El acta queda escrita. Puedes pasar a la siguiente ronda cuando el grupo lo resuelva.');
+  showOnly('resultPhase');
+  $('resultContent').innerHTML = `<h3>${title}</h3><p>${body}</p><div class="list">${extra}</div>`;
+  updateStats();
+  save();
+}
+
+function nextRound(){
+  state.selectedCompanion = null;
+  state.currentChallenge = null;
+  state.currentPersonalQuestion = null;
+  state.decisions = { raul: null, comp: null };
+  $('selectedCompBox').classList.add('hidden');
+  $('toChallengeBtn').disabled = true;
+  $('personalQuestionBox').classList.add('hidden');
+  $('targetDrinkBox').classList.add('hidden');
+  $('raulChoiceBox').classList.add('hidden');
+  $('compChoiceBox').classList.add('hidden');
+  setPhase(PHASES.QUESTION, 'Acto I · Interrogatorio', 'La ciudad vuelve a preguntar. La dificultad sigue el rastro de la racha de Raúl.');
+  showOnly('questionPhase');
+  renderQuestion();
+}
+
+function toggleBox(elId, btnId){
+  const box = $(elId);
+  const visible = box.classList.toggle('show');
+  $(btnId).textContent = visible ? 'Ocultar respuesta GM' : 'Mostrar respuesta GM';
+}
+
+function drawPersonalQuestion(){
+  state.currentPersonalQuestion = pickPersonalQuestion();
+  $('personalQText').textContent = state.currentPersonalQuestion.q;
+  $('personalQAnswer').textContent = state.currentPersonalQuestion.a;
+  $('personalQAnswer').classList.remove('show');
+  $('togglePersonalAnswerBtn').textContent = 'Mostrar respuesta GM';
+  $('personalQuestionBox').classList.remove('hidden');
+  save();
+}
+
+function renderTargetPlayers(){
+  const names = PLAYERS.filter(name => name !== state.selectedCompanion);
+  $('targetPlayersGrid').innerHTML = names.map(name => `<button class="btn secondary player-btn" data-target="${name}">${name}</button>`).join('');
+  document.querySelectorAll('[data-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.round += 1;
+      updateStats();
+      addLog(`${state.selectedCompanion} acertó la pregunta personal y mandó beber a <strong>${btn.dataset.target}</strong>.`);
+      showResult({
+        title:`${state.selectedCompanion} sobrevive a la pregunta`,
+        body:`La respuesta ha sido correcta. El cómplice transfiere la vergüenza a ${btn.dataset.target}.`,
+        extra:`<div class="item"><strong>${btn.dataset.target} bebe</strong><span class="penalty">1 sorbo</span></div><div class="item"><strong>Pregunta acertada</strong>${state.currentPersonalQuestion.q}<br><span class="subtle">Respuesta: ${state.currentPersonalQuestion.a}</span></div>`
+      });
+    });
+  });
+}
+
+function branchRaulDoChallenge(){
+  state.marks += 1;
+  updateStats();
+  $('branchContent').innerHTML += `<div class="item"><strong>Raúl elige</strong> hacer la prueba.</div>`;
+  $('raulChoiceBox').classList.add('hidden');
+  addLog(`Raúl acepta cargar solo con la prueba mientras ${state.selectedCompanion} se aparta.`);
+  save();
+}
+
+function branchRaulTakePenalty(){
+  state.penalties += 1;
+  state.marks += 1;
+  updateStats();
+  $('branchContent').innerHTML += `<div class="item"><strong>Raúl paga</strong><span class="penalty">${getPenaltyByTier(state.currentChallenge.tier)}</span></div>`;
+  $('raulChoiceBox').classList.add('hidden');
+  addLog(`Raúl evita la prueba y paga penalización de tier ${state.currentChallenge.tier}.`);
+  save();
+}
+
+function branchCompTakePenalty(){
+  state.round += 1;
+  state.penalties += 1;
+  state.marks += 1;
+  updateStats();
+  addLog(`${state.selectedCompanion} rehúsa la pregunta personal y paga penalización.`);
+  showResult({
+    title:`${state.selectedCompanion} compra su salida`,
+    body:'El cómplice rechaza la pregunta personal y paga para cerrar el círculo.',
+    extra:`<div class="item"><strong>${state.selectedCompanion} paga</strong><span class="penalty">${getPenaltyByTier(state.currentChallenge.tier)}</span></div>`
+  });
+}
+
+function branchCompTakeQuestion(){
+  $('compChoiceBox').classList.add('hidden');
+  drawPersonalQuestion();
+  addLog(`${state.selectedCompanion} acepta responder una pregunta personal de Raúl.`);
+}
+
+function personalCorrect(){
+  $('personalQuestionBox').classList.add('hidden');
+  $('targetDrinkBox').classList.remove('hidden');
+  renderTargetPlayers();
+}
+
+function personalFail(){
+  state.round += 1;
+  state.penalties += 1;
+  state.marks += 1;
+  updateStats();
+  addLog(`${state.selectedCompanion} falla la pregunta personal y paga penalización.`);
+  showResult({
+    title:`${state.selectedCompanion} falla la memoria de Raúl`,
+    body:'La respuesta no llega. El cómplice paga la penalización correspondiente al tier actual.',
+    extra:`<div class="item"><strong>${state.selectedCompanion} paga</strong><span class="penalty">${getPenaltyByTier(state.currentChallenge.tier)}</span></div><div class="item"><strong>Pregunta fallada</strong>${state.currentPersonalQuestion.q}<br><span class="subtle">Respuesta: ${state.currentPersonalQuestion.a}</span></div>`
+  });
+}
+
+
+function getShareText(){
+  return '⚔️ El Juicio del Pinchaina: Noche de Perdición. Una despedida de soltero convertida en tribunal oscuro, ridículo y peligrosamente alcohólico.';
+}
+
+async function shareGeneric(){
+  const url = window.location.href;
+  const title = 'El Juicio del Pinchaina';
+  const text = getShareText();
+  try{
+    if(navigator.share){
+      await navigator.share({title, text, url});
+    }else{
+      window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`,'_blank');
+    }
+  }catch(err){}
+}
+
+function shareWhatsApp(){
+  const url = window.location.href;
+  const text = getShareText();
+  window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`,'_blank');
+}
+
+function bindEvents(){
+  $('startBtn').addEventListener('click', startGame);
+  $('startBtn').addEventListener('touchend', (e)=>{ e.preventDefault(); startGame(); }, {passive:false});
+  $('shareBtn').addEventListener('click', shareGeneric);
+  $('shareBtn2').addEventListener('click', shareGeneric);
+  $('whatsBtn').addEventListener('click', shareWhatsApp);
+  $('whatsBtn2').addEventListener('click', shareWhatsApp);
+  $('resetAllBtn').addEventListener('click', clearAll);
+  $('resetGameBtn').addEventListener('click', clearAll);
+  $('toggleAnswerBtn').addEventListener('click', () => toggleBox('qAnswer','toggleAnswerBtn'));
+  $('togglePersonalAnswerBtn').addEventListener('click', () => toggleBox('personalQAnswer','togglePersonalAnswerBtn'));
+  $('nextQuestionBtn').addEventListener('click', renderQuestion);
+  $('answerOkBtn').addEventListener('click', onRaulCorrect);
+  $('answerFailBtn').addEventListener('click', onRaulFail);
+  $('randomCompBtn').addEventListener('click', pickRandomCompanion);
+  $('toChallengeBtn').addEventListener('click', goToChallenge);
+  $('raulYesBtn').addEventListener('click', ()=>setDecision('raul','y'));
+  $('raulNoBtn').addEventListener('click', ()=>setDecision('raul','n'));
+  $('compYesBtn').addEventListener('click', ()=>setDecision('comp','y'));
+  $('compNoBtn').addEventListener('click', ()=>setDecision('comp','n'));
+  $('raulDoChallengeBtn').addEventListener('click', branchRaulDoChallenge);
+  $('raulTakePenaltyBtn').addEventListener('click', branchRaulTakePenalty);
+  $('compTakePenaltyBtn').addEventListener('click', branchCompTakePenalty);
+  $('compTakeQuestionBtn').addEventListener('click', branchCompTakeQuestion);
+  $('personalOkBtn').addEventListener('click', personalCorrect);
+  $('personalFailBtn').addEventListener('click', personalFail);
+  $('nextRoundBtn').addEventListener('click', nextRound);
+}
+
+bindEvents();
+load();
+updateStats();
+renderLogs();
+</script>
+</body>
+</html>
